@@ -1253,7 +1253,7 @@ function head(s) {
   arcBadge(s);
   fillMsel(s); fillEsel(s); updWarn(s);
   const mu =s.modelUsed || s.model;
-  $('hc').textContent = (s.proj ? s.proj + '(実際の作業フォルダ・起動は ' + s.cwd + ')' : s.cwd) + (s.perm === 'full' ? '  ・全許可' : '  ・安全寄り') + (s.ctx ? '  ・コンテキスト ' + fmtK(s.ctx) + ' / ' + fmtK(s.ctxMax || 200000) + '(' + Math.round(s.ctx / (s.ctxMax || 200000) * 100) + '%)' : '') + '  ・モデル: ' + (mu ? mu + (s.model && s.model !== mu ? ' (指定: ' + (s.model === 'auto' ? '自動振り分け' : s.model) + ')' : '') : '既定(未実行)');
+  $('hc').textContent = (s.rootCwd && !s.proj ? '⚠ フォルダ未設定(設定から作業フォルダを選んでください) ' : '') + (s.proj ? s.proj + '(実際の作業フォルダ・起動は ' + s.cwd + ')' : s.cwd) + (s.perm === 'full' ? '  ・全許可' : '  ・安全寄り') + (s.ctx ? '  ・コンテキスト ' + fmtK(s.ctx) + ' / ' + fmtK(s.ctxMax || 200000) + '(' + Math.round(s.ctx / (s.ctxMax || 200000) * 100) + '%)' : '') + '  ・モデル: ' + (mu ? mu + (s.model && s.model !== mu ? ' (指定: ' + (s.model === 'auto' ? '自動振り分け' : s.model) + ')' : '') : '既定(未実行)');
   $('stop').hidden = !s.running; $('send').textContent = s.running ? (s.tool === 'claude' ? '割り込み送信' : '待機に追加') : '送信';
 }
 let pend = [], pastes = [];
@@ -2560,7 +2560,7 @@ try { Object.assign(SND, JSON.parse(localStorage.snd || '{}')); } catch {}
 if (!SND.half) { SND.vol = Math.max(5, Math.round(SND.vol / 2 / 5) * 5); SND.half = true; try { localStorage.snd = JSON.stringify(SND); } catch {} } // 通知音を一度だけ半分にする(この端末の保存値を引き継いで)
 let actx = null;
 // 音の出力先: 空=OS の既定。setSinkId が使えるのは Chromium 系(Brave・Chrome・Edge)の、localhost か https で開いたときだけ
-const OUT = { id: '' }; try { Object.assign(OUT, JSON.parse(localStorage.audioOut || '{}')); } catch {}
+const OUT = { id: '', label: '' }; try { Object.assign(OUT, JSON.parse(localStorage.audioOut || '{}')); } catch {}
 const canSink = () => window.isSecureContext && typeof HTMLMediaElement !== 'undefined' && 'setSinkId' in HTMLMediaElement.prototype;
 const sinkTo = el => (OUT.id && el && el.setSinkId) ? Promise.resolve(el.setSinkId(OUT.id)).catch(() => {}) : Promise.resolve();
 const unlockAudio = () => { try { if (!actx) { actx = new (window.AudioContext || window.webkitAudioContext)(); sinkTo(actx); } if (actx.state === 'suspended') actx.resume(); } catch {} };
@@ -2705,9 +2705,14 @@ function initOutUi() {
     const blank = list.length > 0 && list.every(d => !d.label);
     names.hidden = !blank;
     sel.innerHTML = '<option value="">OSの既定のデバイス</option>' + list.filter(d => d.deviceId !== 'default' && d.deviceId !== 'communications').map((d, i) => '<option value="' + d.deviceId.replace(/"/g, '') + '">' + (d.label || ('出力デバイス ' + (i + 1))).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]) + '</option>').join('');
-    sel.value = OUT.id; if (sel.value !== OUT.id) { sel.value = ''; if (OUT.id) msg.textContent = '前に選んだデバイスが見つかりません(既定に戻しています)'; }
+    sel.value = OUT.id;
+    if (OUT.id && sel.value !== OUT.id && OUT.label) { // IDが変わっていても、同じ名前のデバイスがあればそこへ固定し直す
+      const o = [...sel.options].find(x => x.value && x.textContent === OUT.label);
+      if (o) { OUT.id = o.value; localStorage.audioOut = JSON.stringify(OUT); sel.value = OUT.id; apply(); }
+    }
+    if (sel.value !== OUT.id) { sel.value = ''; if (OUT.id) msg.textContent = '前に選んだデバイスが見つかりません(いまは既定で鳴らしています。つなぎ直せば元に戻ります)'; }
   };
-  sel.onchange = () => { OUT.id = sel.value; localStorage.audioOut = JSON.stringify(OUT); apply(); msg.textContent = sel.value ? '切り替えました' : 'OSの既定に戻しました'; playSound(SND.kind === 'off' ? 'chime' : SND.kind); };
+  sel.onchange = () => { OUT.id = sel.value; OUT.label = sel.value && !/^出力デバイス \d+$/.test(sel.options[sel.selectedIndex].textContent) ? sel.options[sel.selectedIndex].textContent : ''; localStorage.audioOut = JSON.stringify(OUT); apply(); msg.textContent = sel.value ? '切り替えました' : 'OSの既定に戻しました'; playSound(SND.kind === 'off' ? 'chime' : SND.kind); };
   $('out-reload').onclick = load;
   $('out-test').onclick = () => playSound(SND.kind === 'off' ? 'chime' : SND.kind, SND.vol);
   names.onclick = async () => { // デバイス名は、マイクの許可を一度出すまでブラウザが隠す。許可を取ったらすぐ止める(録音はしない)
@@ -2838,6 +2843,7 @@ bootRefresh().then(connect).then(() => { if (POP) { $('app').classList.add('chat
 </script>
 <script src="/work/work.js"></script>
 <script src="/term/term.js"></script>
+<script src="/browser/browser.js"></script>
 <script>
 // yomiyasuの更新
 
