@@ -1,0 +1,37 @@
+# CI: push と pull request のたびに、構文チェック・単体テスト・E2E(画面なしの Chrome で実際に操作)を Windows で回す
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: 構文チェック
+        run: npm run check
+      - name: 単体テスト
+        run: npm test
+      - name: E2E
+        run: npm run test:e2e
+        env:
+          CHATDANGO_E2E_REQUIRE: "1"

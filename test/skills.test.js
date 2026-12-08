@@ -71,3 +71,25 @@ test('copySkill: もう一方のツールの置き場へコピーする(個人�
   const lim = K.LIMIT.files; K.LIMIT.files = 500; try { assert.match(K.copySkill(be, big, null, "codex").error, /大きすぎ/); } finally { K.LIMIT.files = lim; }
   assert.ok(!fs.existsSync(path.join(big, '.agents', 'skills', 'big')));
 });
+
+test('pluginSkills: 有効なプラグインのスキルだけを「プラグイン名:スキル名」(同名なら短く)で返す', () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'cd-plug-'));
+  try {
+    const mk = (dir, name, desc) => { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'SKILL.md'), `---\nname: ${name}\ndescription: "${desc}"\n---\n本文`); };
+    const pA = path.join(home, 'cache', 'a'), pB = path.join(home, 'cache', 'b'), pC = path.join(home, 'cache', 'c');
+    mk(path.join(pA, 'skills', 'last30days'), 'last30days', '直近30日を調べる');
+    mk(path.join(pA, 'skills', 'other'), 'other', 'もう1つ');
+    mk(path.join(pB, 'skills', 'x'), 'x', '無効のプラグイン');
+    mk(path.join(pC, 'skills', 'bad'), '../evil', '危ない名前');
+    fs.mkdirSync(path.join(home, '.claude', 'plugins'), { recursive: true });
+    const row = p => [{ scope: 'user', installPath: p }];
+    fs.writeFileSync(path.join(home, '.claude', 'plugins', 'installed_plugins.json'), JSON.stringify({ version: 2, plugins: { 'last30days@m': row(pA), 'off@m': row(pB), 'c@m': row(pC) } }));
+    fs.writeFileSync(path.join(home, '.claude', 'settings.json'), JSON.stringify({ enabledPlugins: { 'last30days@m': true, 'off@m': false, 'c@m': true } }));
+    const got = K.pluginSkills(home).map(x => [x.name, x.plugin, x.desc]).sort();
+    assert.deepStrictEqual(got, [['last30days', 'last30days@m', '直近30日を調べる'], ['last30days:other', 'last30days@m', 'もう1つ']]);
+    // 記録や設定が無い・壊れていても落ちない
+    fs.writeFileSync(path.join(home, '.claude', 'settings.json'), '{壊れた');
+    assert.deepStrictEqual(K.pluginSkills(home), []);
+    assert.deepStrictEqual(K.pluginSkills(path.join(home, 'nothing')), []);
+  } finally { fs.rmSync(home, { recursive: true, force: true }); }
+});

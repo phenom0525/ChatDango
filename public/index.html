@@ -113,7 +113,7 @@ button.danger{color:#ef4444}
 #shits{max-height:42%;overflow:auto;margin:0 12px 8px;border:1px solid var(--line);border-radius:10px;font-size:12px}
 #shits .sh{padding:6px 10px;cursor:pointer;border-top:1px solid var(--line)}#shits .sh:first-child{border-top:0}#shits .sh:hover{background:rgba(127,127,127,.12)}
 #shits .sn{color:var(--sub);font-size:11px}#shits .st{color:var(--sub);padding:6px 10px;font-size:11px}#shits mark{background:#f59e0b66;color:inherit;border-radius:3px}
-#memo{background:var(--side);border-bottom:1px solid var(--line);font-size:12px;padding:6px 14px}#memo textarea{width:100%;box-sizing:border-box;height:130px;min-height:60px;max-height:60vh;resize:vertical;font:inherit;font-size:13px;line-height:1.5;border:1px solid var(--line);border-radius:6px;background:var(--bg,transparent);color:var(--txt);padding:6px 8px}#memo .mh{display:flex;gap:8px;align-items:center;color:var(--sub);margin-bottom:4px}#memo .mh b{color:var(--txt)}#memo .ms{margin-left:auto}#memob.has::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#16a34a;margin-left:3px;vertical-align:super}
+#memo{background:var(--side);border-bottom:1px solid var(--line);font-size:12px;padding:6px 14px}#memo textarea{width:100%;box-sizing:border-box;height:130px;min-height:60px;max-height:60vh;resize:vertical;font:inherit;font-size:13px;line-height:1.5;border:1px solid var(--line);border-radius:6px;background:var(--bg,transparent);color:var(--txt);padding:6px 8px}#memo .mh{display:flex;gap:8px;align-items:center;color:var(--sub);margin-bottom:4px}#memo .mh b{color:var(--txt)}#memo .ms{margin-left:auto}#memy{background:var(--side);border-bottom:1px solid var(--line);font-size:12px;padding:6px 14px}#memy textarea{width:100%;box-sizing:border-box;height:150px;min-height:60px;max-height:60vh;resize:vertical;font:inherit;font-size:13px;line-height:1.5;border:1px solid var(--line);border-radius:6px;background:var(--bg,transparent);color:var(--txt);padding:6px 8px}#memy .mh{display:flex;gap:8px;align-items:center;color:var(--sub);margin-bottom:4px;flex-wrap:wrap}#memy .mh b{color:var(--txt)}#memy .ms{margin-left:auto}#memy details{margin-top:4px}#memy pre{white-space:pre-wrap;max-height:200px;overflow:auto;margin:4px 0 0;font:inherit;font-size:12px;color:var(--sub)}#memyb.has::after,#memob.has::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#16a34a;margin-left:3px;vertical-align:super}
 #pins{background:var(--side);border-bottom:1px solid var(--line);font-size:12px}
 #pins .ph{padding:6px 14px;cursor:pointer;color:#b45309;font-weight:700}
 #pins .pl{max-height:130px;overflow:auto;border-top:1px solid var(--line)}
@@ -249,7 +249,8 @@ dialog .btns{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 #sdlg .bar i.w{background:#f59e0b}#sdlg .bar i.d{background:#ef4444}
 #sdlg .n{font-size:11px;color:var(--sub);margin-top:3px}
 #err{color:#ef4444;font-size:12px;margin-top:8px}
-[hidden]{display:none!important}#back{display:none}body.pop #side,body.pop #back,body.pop #popb{display:none!important}body.pop #main{display:flex!important;width:100%}
+#head .tr{display:flex;align-items:center;gap:8px;min-width:0}#head .tr .t{min-width:0;flex:0 1 auto}#hwk{display:inline-flex;flex:none;gap:4px;align-items:center;font-size:11px;font-weight:400;white-space:nowrap}#hwk .wkc{line-height:1.5;padding:0 7px;border-radius:10px;border:1px solid #8884;opacity:.55}#hwk .wkc.on{opacity:1;border-color:currentColor;font-weight:600}#hwk .wkc.on.ai{color:#e8833a}#hwk .wkc.on.gpt{color:#2fa37a}#hwk .wkc.on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px;animation:hwkp 1.2s ease-in-out infinite}@keyframes hwkp{50%{opacity:.25}}
+[hidden]{display:none!important}#app.muse #popb,#app.muse #cal,#app.muse #fo,#app.muse #gt,#app.muse #cp,#app.muse #stop,#app.muse #msgs,#app.muse #pins,#app.muse #fbar,#app.muse #warn,#app.muse #atts,#app.muse #bar{display:none!important}#back{display:none}body.pop #side,body.pop #back,body.pop #popb{display:none!important}body.pop #main{display:flex!important;width:100%}
 @media (max-width:760px){
   #app{height:100dvh}
   #side{width:100%;border-right:0}
@@ -426,13 +427,15 @@ select,select option,select optgroup{background-color:var(--side)!important;colo
     <div id="bgm" hidden></div>
     <div id="head" hidden>
       <button id="back">‹ 戻る</button>
-      <div class="sp"><div class="t" id="hn"></div><div class="c" id="hc"></div></div>
-      <button id="stop" hidden>■ 停止</button><span class="seg"><button id="popb" title="この会話を別ウィンドウに切り離す(ウィンドウの×で閉じれば元に戻ります)">⧉</button><button id="memob" title="この会話のメモ帳(自分用のメモ。AIには送られません)">📝</button><button id="cal" title="日付を選んでジャンプ(カレンダー)">📅</button><button id="fo" title="フォルダ">📂</button><button id="gt" title="GitHub(非公開リポジトリ)">Git</button><button id="cp" title="この会話をコピー/他の会話に共有">共有</button></span><span class="seg"><button id="edit">設定</button><button id="del" class="danger" title="この会話を削除">削除</button></span>
+      <div class="sp"><div class="tr"><div class="t" id="hn"></div><span id="hwk" hidden></span></div><div class="c" id="hc"></div></div>
+      <button id="stop" hidden>■ 停止</button><span class="seg"><button id="popb" title="この会話を別ウィンドウに切り離す(ウィンドウの×で閉じれば元に戻ります)">⧉</button><button id="memob" title="この会話のメモ帳(自分用のメモ。AIには送られません)">📝</button><button id="memyb" title="この会話の記憶(AIに渡す要点。AIが要所で書き足し、要約や引き継ぎの後に渡し直します)">🧠</button><button id="cal" title="日付を選んでジャンプ(カレンダー)">📅</button><button id="fo" title="フォルダ">📂</button><button id="gt" title="GitHub(非公開リポジトリ)">Git</button><button id="cp" title="この会話をコピー/他の会話に共有">共有</button></span><span class="seg"><button id="edit">設定</button><button id="del" class="danger" title="この会話を削除">削除</button></span>
     </div>
     <div id="memo" hidden><div class="mh"><b>📝 メモ帳</b><span>この会話用・自動保存・AIには送られません</span><span class="ms" id="memos"></span></div><textarea id="memot" placeholder="ここに自由にメモできます(この会話だけに残ります)" maxlength="100000"></textarea></div>
+    <div id="memy" hidden><div class="mh"><b>🧠 記憶</b><span>AIに渡す要点(1行に1つ・新しい順)。AIが要所で書き足します。直したら保存を押してください</span><span class="ms" id="memys"></span><select id="memyw" title="記憶を書く係(全会話共通)"><option value="gpt">書く係: GPTの軽いモデル(裏で自動)</option><option value="self">書く係: 会話中のAI</option><option value="off">書かない(手で書いた分だけ渡す)</option></select><button id="memysave">保存</button></div><textarea id="memyt" placeholder="まだありません。AIが大事なこと(指示・決めたこと・注意点)を見つけると、ここに書き足します。自分で書いてもかまいません" maxlength="20000"></textarea><details><summary>作業日誌(新しい順)</summary><pre id="memyl"></pre></details></div>
     <div id="pins" hidden></div>
     <div id="fbar" hidden><input id="fq" placeholder="チャット内を検索" autocomplete="off"><span id="fc"></span><button id="fprev" title="前へ(Shift+Enter)">↑</button><button id="fnext" title="次へ(Enter)">↓</button><button id="fx" title="閉じる(Esc)">×</button></div>
     <div id="msgs"><div id="empty">左の「＋ 新規」で会話を作成<br>名前をつけて管理できます<br>続きから話すだけで resume されます</div></div>
+    <div id="musebox" hidden><div id="musel"><div id="musenote"><b>Muse</b> の画面をそのまま操作できます(クリック・入力・日本語入力・貼り付け)。ログインはすべての Muse の会話で共通です。右の Opus に頼むと、許可した操作だけ Opus が代わりに行います(パスワードの入力とログインはしません)。</div></div><div id="mchat" hidden></div></div>
     <div id="warn" hidden></div>
     <div id="atts" hidden></div>
     <div style="position:relative;height:0"><div id="slash" hidden></div></div>
@@ -704,7 +707,7 @@ function setAv(av, s) {
   if (s.color) av.style.background = s.color;
   if (isImgIcon(s.icon)) { const im = document.createElement('img'); im.src = s.icon; av.appendChild(im); }
   else if (s.icon) av.textContent = s.icon;
-  else { av.textContent = s.tool === 'claude' ? 'CC' : s.tool === 'codex' ? 'CX' : ((s.connName || 'AI').replace(/[^\w]/g, '').slice(0, 2).toUpperCase() || (s.connName || 'AI')[0]); av.classList.add('t'); }
+  else { av.textContent = s.tool === 'claude' ? 'CC' : s.tool === 'codex' ? 'CX' : s.tool === 'muse' ? 'MU' : ((s.connName || 'AI').replace(/[^\w]/g, '').slice(0, 2).toUpperCase() || (s.connName || 'AI')[0]); av.classList.add('t'); }
 }
 // 背景色に対して読める文字色(WCAG相対輝度で黒/白のうちコントラストが高い方)
 function fgFor(hex) {
@@ -1070,6 +1073,34 @@ function initMemoUi() {
   $('memot').onblur = memoFlush;
   addEventListener('pagehide', () => { if (memoDirty && memoSid) navigator.sendBeacon && fetch('/api/sessions/' + memoSid + '/memo', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: $('memot').value, from: memoFrom }), keepalive: true }).catch(() => {}); });
 }
+// ===== 会話の記憶: AIに渡す要点(data/memory/<会話ID>.md)。AIが返答の印で書き足し、ここで見て直せる =====
+let memySid = null, memyDirty = false, memyOpen = localStorage.memyOpen === '1';
+const memyFrom = Math.random().toString(36).slice(2, 10);
+function showMemy() { const s = sessions.find(x => x.id === cur), ok = !!s && s.tool !== 'muse'; $('memyb').hidden = !ok; $('memy').hidden = !(memyOpen && ok); $('memyb').style.opacity = memyOpen ? 1 : ''; $('memyb').classList.toggle('has', !!(s && s.memN)); }
+async function memyLoad(sid, force) {
+  showMemy();
+  if (!memyOpen || !sid || (!force && sid === memySid && memyDirty)) return;
+  try {
+    const r = await api('GET', '/api/sessions/' + sid + '/memory');
+    if (cur !== sid || (memyDirty && sid === memySid && !force)) return;
+    memySid = sid; memyDirty = false; $('memyt').value = r.mem || '';
+    $('memyl').textContent = (r.log || '').trim().split('\n').filter(Boolean).reverse().slice(0, 50).join('\n') || '(まだありません)';
+    $('memys').textContent = (r.mem || '').trim() ? (r.mem.trim().split('\n').length + '行') : '';
+  } catch (e) { $('memys').textContent = '読めません: ' + e.message; }
+}
+async function memySave() {
+  if (!memySid) return;
+  try { await api('POST', '/api/sessions/' + memySid + '/memory', { mem: $('memyt').value, from: memyFrom }); memyDirty = false; $('memys').textContent = '保存しました(次の発言でAIに渡します)'; }
+  catch (e) { $('memys').textContent = '保存できません: ' + e.message; }
+}
+function initMemyUi() {
+  $('memyb').onclick = () => { memyOpen = !memyOpen; localStorage.memyOpen = memyOpen ? '1' : '0'; memyLoad(cur, true); };
+  $('memyt').oninput = () => { memyDirty = true; $('memys').textContent = '未保存'; };
+  $('memysave').onclick = memySave;
+  const paintW = r => { if (!r || !r.memWriter) return; $('memyw').value = r.memWriter; const o = $('memyw').options[0]; o.textContent = '書く係: GPTの軽いモデル' + (r.memModel ? '(' + r.memModel + ')' : '') + (r.memWriter === 'gpt' && r.memMode !== 'gpt' ? ' ※Codexが無いので会話中のAI' : ''); };
+  api('GET', '/api/prefs').then(paintW).catch(() => {});
+  $('memyw').onchange = async () => { try { paintW(await api('POST', '/api/prefs', { memWriter: $('memyw').value })); $('memys').textContent = '書く係を変えました'; } catch (e) { $('memys').textContent = e.message; } };
+}
 let pinsOpen = false, pinMap = new Map();
 const pinInfo = m => ({ who: m.role === 'user' ? '自分' : 'AI', snip: (m.text || '').replace(/\s+/g, ' ').trim().slice(0, 60) || '(画像)' });
 function jumpToMsg(mid) { // 古い分が未描画なら、見つかるまで読み込んでから移動する
@@ -1111,6 +1142,10 @@ function bottom() { const e = $('msgs'); e.scrollTop = e.scrollHeight; }
 // 下端付近にいるときだけ追従する(過去の履歴を読んでいる最中に、届いたメッセージで最下部へ飛ばさない)。要素を足す前に判定すること
 const isNear = () => { const e = $('msgs'); return e.scrollHeight - e.scrollTop - e.clientHeight < 120; };
 let liveEl = null, liveText = '', liveRaf = 0;
+// 途中表示の描き直し: 長い返答ほど全文の Markdown 解析が重いので、長さに応じて間隔を空ける(5千字で約100ms、上限200ms)
+function liveSchedule() { if (liveRaf) return; const wait = Math.min(200, liveText.length / 50); liveRaf = wait < 16 ? requestAnimationFrame(liveDraw) : setTimeout(() => requestAnimationFrame(liveDraw), wait); }
+// 一覧の描き直しを1フレームに1回へまとめる(ツールの実行通知が続いても全件を何度も作り直さない)
+let listRaf = 0; const renderListSoon = () => { if (!listRaf) listRaf = requestAnimationFrame(() => { listRaf = 0; renderList(); }); };
 function liveClear() { if (liveEl) { liveEl.remove(); liveEl = null; } liveText = ''; }
 function liveDraw() {
   liveRaf = 0; if (!liveText) return;
@@ -1141,8 +1176,21 @@ function updWarn(s) {
   if (!s.running && s.lastEnd && s.ctx >= 30000 && Date.now() - s.lastEnd > 60 * 60 * 1000) msgs.push('しばらく空いたのでキャッシュが切れている可能性があります。次の送信は約' + fmtK(s.ctx) + 'トークンを読み直すため、いつもより重くなります');
   w.hidden = !msgs.length; w.classList.toggle('red', red); w.textContent = msgs.join(' / ');
 }
+// この会話だけの「いま誰が作業中か」(会話のAI / 記憶を書くGPT)
+function paintWk(s) {
+  const w = $('hwk'); if (!w) return;
+  if (!s || s.tool === 'muse') { w.hidden = true; return; }
+  const sec = t => { const e = Math.max(0, Math.round((Date.now() - t) / 1000)); return e < 60 ? e + '秒' : Math.floor(e / 60) + '分' + String(e % 60).padStart(2, '0') + '秒'; };
+  const ai = s.tool === 'claude' ? 'Claude' : s.tool === 'ext' ? (s.connName || '接続先') : 'Codex';
+  const a = s.running ? ai + ' 作業中 ' + (s.startedAt ? sec(s.startedAt) : '') : ai + ' 待機';
+  const g = s.memW ? 'GPT記録中 ' + sec(s.memW) : 'GPT 待機';
+  const html = '<span class="wkc ai' + (s.running ? ' on' : '') + '" title="この会話のAIが返答を作っているか">' + esc3(a) + '</span><span class="wkc gpt' + (s.memW ? ' on' : '') + '" title="記憶を書くGPT(' + esc3(s.memWM || '軽いモデル') + ')が動いているか">' + esc3(g) + '</span>';
+  if (w.innerHTML !== html) w.innerHTML = html;
+  w.hidden = false;
+}
 function tick() {
   const s = sessions.find(x => x.id === cur);
+  paintWk(s);
   updWarn(s);
   const tt = $('tt'), gi = $('gi');
   if (s && s.running && s.startedAt && tt && gi) {
@@ -1154,11 +1202,24 @@ function tick() {
 setInterval(tick, 1000);
 let olderFn = null;
 $('msgs').addEventListener('scroll', e => { if (olderFn && e.target.scrollTop < 300) olderFn(); }, { passive: true }); // 上へスクロールすると古い分を自動で読み込む
+let openSeq = 0;
 async function openChat(id) {
-  cur = id; unread[id] = 0; setReply();
+  const my = ++openSeq; cur = id; unread[id] = 0; setReply();
   if (innerWidth <= 760 && !$('app').classList.contains('chat')) history.pushState({ chat: 1 }, '');
   $('app').classList.add('chat');
   const s = await api('GET', '/api/sessions/' + id);
+  if (my !== openSeq) return; // 読み込み中に別の会話を開いたら(A→B→A も含む)、古い方の描画はしない
+  $('app').classList.toggle('muse', s.tool === 'muse');
+  if (s.tool === 'muse') { // Muse: チャット欄の代わりに muse.ai の画面を出す(前に開いていたページの続きから)
+    loadMemo(id, s.memo); showMemy(); $('empty')?.remove(); liveClear(); applyTheme();
+    $('head').hidden = false; $('bar').hidden = true; $('musebox').hidden = false;
+    head(s); renderList(); renderPins();
+    if (window.museChatMount) window.museChatMount($('mchat'), id);
+    if (!(window.museMount && window.museMount($('musel'), id, s.museUrl))) $('musenote').textContent = 'Muse は、PC本体の画面(Chrome か Edge が入っていること)からだけ開けます。';
+    return;
+  }
+  museOff();
+  memyLoad(id);
   loadMemo(id, s.memo); // 描画に時間がかかっても、入力より後に走らないよう先に反映する
   $('empty')?.remove();
   pinMap = new Map(s.messages.filter(m => m.id && m.pin).map(m => [m.id, pinInfo(m)]));
@@ -1247,6 +1308,7 @@ async function openWt() {
 }
 async function delSession(id) { const r = await api('DELETE', '/api/sessions/' + id); if (r && r.kept) alert('取り込んでいない作業が残っているため、作業用フォルダは消さずに残しました: ' + r.kept); }
 function head(s) {
+  if (s.tool === 'muse') { $('hn').textContent = s.name + '  (Muse)'; $('hc').textContent = 'muse.ai' + (s.museUrl ? '  ・' + s.museUrl.replace(/^https:\/\//, '').slice(0, 80) : '  ・新しい会話'); return; }
   $('hn').textContent = `${s.name}  (${s.tool === 'claude' ? 'Claude Code' : s.tool === 'ext' ? s.connName : 'Codex'})`;
   if (s.gh) $('hn').insertAdjacentHTML('afterbegin', "<a class=\"ghl\" href=\""+s.gh+"\" target=\"_blank\" rel=\"noopener\" title=\"GitHubに上げ済み(クリックでリポジトリを開く)\"><svg class=\"ghm\" viewBox=\"0 0 16 16\" width=\"20\" height=\"20\"><title>GitHubに上げ済み</title><path d=\"M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z\"/></svg><span>GitHub</span></a>");
   if (s.wt) { const wb = document.createElement('button'); wb.type = 'button'; wb.className = 'wtbadge'; wb.textContent = '🌿 分離中'; wb.title = 'この会話専用のフォルダ・ブランチで作業中(クリックで取り込み/片付け)'; wb.onclick = openWt; $('hn').append(' ', wb); }
@@ -1254,6 +1316,7 @@ function head(s) {
   fillMsel(s); fillEsel(s); updWarn(s);
   const mu =s.modelUsed || s.model;
   $('hc').textContent = (s.rootCwd && !s.proj ? '⚠ フォルダ未設定(設定から作業フォルダを選んでください) ' : '') + (s.proj ? s.proj + '(実際の作業フォルダ・起動は ' + s.cwd + ')' : s.cwd) + (s.perm === 'full' ? '  ・全許可' : '  ・安全寄り') + (s.ctx ? '  ・コンテキスト ' + fmtK(s.ctx) + ' / ' + fmtK(s.ctxMax || 200000) + '(' + Math.round(s.ctx / (s.ctxMax || 200000) * 100) + '%)' : '') + '  ・モデル: ' + (mu ? mu + (s.model && s.model !== mu ? ' (指定: ' + (s.model === 'auto' ? '自動振り分け' : s.model) + ')' : '') : '既定(未実行)');
+  paintWk(s);
   $('stop').hidden = !s.running; $('send').textContent = s.running ? (s.tool === 'claude' ? '割り込み送信' : '待機に追加') : '送信';
 }
 let pend = [], pastes = [];
@@ -1369,6 +1432,7 @@ async function sendMsg() {
   setReply();
   const imgs = pend; pend = []; renderAtts();
   $('inp').value = ''; $('inp').style.height = 'auto';
+  try { if (window.histPush) histPush(cur, orig); } catch {} // ↑キーで呼び戻せるよう、送った文を覚えておく(palette.js)。失敗しても送信は続ける
   try { await api('POST', `/api/sessions/${cur}/send`, { text: t, images: imgs.map(p => p.name) }); }
   catch (e) { alert(e.message); $('inp').value = orig; pend = imgs; pastes = pst; renderAtts(); if (rp) setReply(rp.who, rp.text); }
 }
@@ -1431,7 +1495,7 @@ function dlg(s) {
   $('f-wt').checked = false; $('f-wtlbl').style.display = s ? 'none' : 'flex';
   syncOpts(); $('dlg').showModal(); $('f-name').focus();
 }
-function prevIcon() { const p = $('f-prev'); p.innerHTML = ''; p.textContent = ''; setAv(p, { tool: ['claude', 'codex'].includes($('f-tool').value) ? $('f-tool').value : 'ext', connName: ($('f-tool').selectedOptions[0] || {}).textContent, icon: iconVal, color: $('f-usecolor').checked ? $('f-color').value : '#888888' }); }
+function prevIcon() { const p = $('f-prev'); p.innerHTML = ''; p.textContent = ''; setAv(p, { tool: ['claude', 'codex', 'muse'].includes($('f-tool').value) ? $('f-tool').value : 'ext', connName: ($('f-tool').selectedOptions[0] || {}).textContent, icon: iconVal, color: $('f-usecolor').checked ? $('f-color').value : '#888888' }); }
 $('f-icon').oninput = () => { iconVal = $('f-icon').value.trim().slice(0, 8); prevIcon(); };
 $('f-clr').onclick = () => { iconVal = ''; $('f-icon').value = ''; prevIcon(); };
 $('f-pick').onclick = () => $('f-file').click();
@@ -1490,16 +1554,27 @@ function modelOpts(c) {
 function fillNewModel(keep) {
   const sel = $('f-model'), want = keep || sel.value;
   const list = editing ? CONN.list.filter(c => c.id === $('f-tool').value) : CONN.list.filter(c => c.enabled);
-  sel.innerHTML = list.map(c => list.length > 1 ? '<optgroup label="' + ea(c.name) + '">' + modelOpts(c) + '</optgroup>' : modelOpts(c)).join('');
+  sel.innerHTML = list.map(c => list.length > 1 ? '<optgroup label="' + ea(c.name) + '">' + modelOpts(c) + '</optgroup>' : modelOpts(c)).join('')
+    + (!editing && window.museAvailable ? '<optgroup label="Muse"><option value="muse::">Muse(muse.ai の画面を開く)</option></optgroup>' : '');
   const cur = CONN.list.find(x => x.id === $('f-tool').value);
   sel.value = want;
   if (sel.selectedIndex < 0) sel.value = ($('f-tool').value) + '::' + (cur && !cur.builtin ? (cur.defaultModel || '') : '');
   if (sel.selectedIndex < 0 && sel.options.length) sel.selectedIndex = 0;
   syncAi();
 }
-function syncOpts() { const t = $('f-tool').value; $('f-fmtlbl').style.display = t === 'claude' ? 'flex' : 'none'; $('f-yylbl').style.display = t === 'claude' || t === 'codex' ? 'flex' : 'none'; } // 書式指示はClaudeのみ、yomiyasuはClaude/Codex
+function syncOpts() {
+  const t = $('f-tool').value, mu = t === 'muse'; $('f-fmtlbl').style.display = t === 'claude' ? 'flex' : 'none'; $('f-yylbl').style.display = t === 'claude' || t === 'codex' ? 'flex' : 'none';
+  const row = $('f-cwd').parentNode; row.style.display = mu ? 'none' : 'flex'; row.previousElementSibling.style.display = mu ? 'none' : ''; // Muse は作業フォルダ・分離・MCP・権限を使わない
+  $('f-wtlbl').style.display = mu || editing ? 'none' : 'flex';
+  if (mu) for (const el of ['f-mcp', 'f-perm']) { $(el).style.display = 'none'; const l = $(el).previousElementSibling; if (l && l.tagName === 'LABEL') l.style.display = 'none'; }
+} // 書式指示はClaudeのみ、yomiyasuはClaude/Codex
 function syncAi() { // 選んだモデルの接続に、使うAI・説明・MCP/権限の表示を合わせる
-  const id = $('f-model').value.split('::')[0], c = CONN.list.find(x => x.id === id); if (!c) return;
+  const id = $('f-model').value.split('::')[0];
+  if (id === 'muse') {
+    if (![...$('f-tool').options].some(o => o.value === 'muse')) { const o = document.createElement('option'); o.value = 'muse'; o.textContent = 'Muse'; $('f-tool').appendChild(o); }
+    $('f-tool').value = 'muse'; $('f-caps').textContent = 'Muse の画面をこの会話の中に開きます。会話ごとに、開いていた Muse のページを覚えます。ログインは Muse の会話すべてで共通です。'; syncOpts(); return;
+  }
+  const c = CONN.list.find(x => x.id === id); if (!c) return;
   if (!editing && [...$('f-tool').options].some(o => o.value === id)) $('f-tool').value = id;
   $('f-caps').textContent = capText(c); syncOpts();
   const show = (el, on) => { $(el).style.display = on ? '' : 'none'; if ($(el).previousElementSibling && $(el).previousElementSibling.tagName === 'LABEL') $(el).previousElementSibling.style.display = on ? '' : 'none'; };
@@ -1580,7 +1655,8 @@ $('ctest').onclick = async () => {
   catch (e) { $('cres').textContent = 'テストできませんでした: ' + e.message; }
 };
 let MODELS = { claude: [], codex: [], codexDefault: '' };
-api('GET', '/api/models').then(m => { MODELS = m; if (cur) fillMsel(sessions.find(x => x.id === cur)); }).catch(() => {});
+function loadModels() { api('GET', '/api/models').then(m => { MODELS = m; if (cur) fillMsel(sessions.find(x => x.id === cur)); }).catch(() => {}); }
+loadModels();
 const EFF = [['', '思考:既定'], ['low', '思考:浅い(速)'], ['medium', '思考:中'], ['high', '思考:深い'], ['xhigh', '思考:最深'], ['max', '思考:最大']];
 function fillEsel(s) {
   const sel = $('esel'); sel.style.display = s.tool === 'ext' ? 'none' : ''; const key = s.tool + '|' + (s.effort || '');
@@ -1593,7 +1669,7 @@ function fillMsel(s) {
   const sel = $('msel'); if (!s) return;
   const cn = s.tool === 'ext' ? CONN.list.find(c => c.id === s.conn) : null;
   const list = cn ? cn.models : (MODELS[s.tool] || []);
-  const key = s.tool + '|' + (s.conn || '') + '|' + (s.model || '') + '|' + list.length;
+  const key = s.tool + '|' + (s.conn || '') + '|' + (s.model || '') + '|' + list.map(m => m.id + ':' + m.label).join(',');
   if (sel.dataset.key === key) return;
   sel.dataset.key = key;
   const dflt = s.tool === 'codex' && MODELS.codexDefault ? ' (' + MODELS.codexDefault + ')' : (cn && cn.defaultModel ? ' (' + cn.defaultModel + ')' : '');
@@ -1607,7 +1683,8 @@ $('f-usecolor').onchange = $('f-color').oninput = prevIcon;
 $('f-tool').onchange = () => { fillNewModel(); prevIcon(); };
 $('f-model').onchange = () => { syncAi(); prevIcon(); };
 $('new').onclick = () => dlg();
-const goList = () => { $('app').classList.remove('chat'); cur = null; renderList(); applyTheme(); };
+function museOff() { $('app').classList.remove('muse'); $('musebox').hidden = true; if (window.museUnmount) window.museUnmount(); if (window.museChatUnmount) window.museChatUnmount(); }
+const goList = () => { museOff(); $('app').classList.remove('chat'); cur = null; renderList(); applyTheme(); };
 $('back').onclick = () => { if (history.state && history.state.chat) history.back(); else goList(); };
 // スマホ: 会話を開くと履歴を1つ積む → iOS標準の端スワイプ/戻る操作で一覧に戻れる
 window.addEventListener('popstate', () => { if ($('app').classList.contains('chat')) goList(); });
@@ -1746,11 +1823,11 @@ $('edit').onclick = () => dlg(sessions.find(x => x.id === cur));
 $('dcancel').onclick = () => $('dlg').close();
 $('dok').onclick = async () => {
   const b = { name: $('f-name').value, tool: $('f-tool').value, cwd: $('f-cwd').value, perm: $('f-perm').value, mcp: $('f-mcp').value, fmt: $('f-fmt').checked, yomiyasu: $('f-yy').checked, worktree: !editing && $('f-wt').checked, auto: editing ? { on: $('f-auto').checked, max: $('f-automax').value, prompt: $('f-autoprompt').value } : undefined, color: $('f-usecolor').checked ? $('f-color').value : '', icon: iconVal };
-  if (!editing) { b.model = modelOf(); localStorage.aim = $('f-model').value; }
+  if (!editing) { b.model = modelOf(); if (b.tool !== 'muse') localStorage.aim = $('f-model').value; }
   try {
     if (editing) { const r = await api('POST', `/api/sessions/${editing.id}/rename`, b); if (r && r.note) alert(r.note); }
     else {
-      localStorage.tool = b.tool; localStorage.cwd = b.cwd; localStorage.fmt = b.fmt ? '1' : '0'; localStorage.yy = b.yomiyasu ? '1' : '0'; const s = await api('POST', '/api/sessions', b); $('dlg').close(); await refresh(); if (s.note) alert(s.note);
+      if (b.tool !== 'muse') { localStorage.tool = b.tool; localStorage.cwd = b.cwd; } localStorage.fmt = b.fmt ? '1' : '0'; localStorage.yy = b.yomiyasu ? '1' : '0'; const s = await api('POST', '/api/sessions', b); $('dlg').close(); await refresh(); if (s.note) alert(s.note);
       if (forkFrom) { const src = forkFrom; forkFrom = null; try { const t = await (await fetch('/api/sessions/' + src + '/export?last=20')).text(); await api('POST', '/api/sessions/' + s.id + '/send', { text: '以下は、別のAIとの会話の直近の記録です。この内容を前提に続きを進めます。把握したら一言だけ返してください(作業はまだ始めない)。\n\n' + t }); } catch (e) { alert('要約の送信に失敗しました(新しい会話は作成済みです): ' + e.message); } }
       return openChat(s.id);
     }
@@ -2793,19 +2870,23 @@ function initSoundUi() {
   $('snd-mutes').onclick = () => { SND.mute = []; save(); renderMuteList(); };
   $('snd-test').onclick = () => { save(); if (SND.kind === 'off') return toast('「鳴らさない」になっています'); playSound(); if (SND.vib && navigator.vibrate) navigator.vibrate(120); };
 }
-initSoundUi(); initOutUi(); initTtsUi(); initMemoUi();
+initSoundUi(); initOutUi(); initTtsUi(); initMemoUi(); initMemyUi();
 function connect() {
   const es = new EventSource('/api/events');
   es.onmessage = e => {
     const ev = JSON.parse(e.data);
+    if (window.museChatEv) try { window.museChatEv(ev); } catch {}
+    if (ev.type === 'museask' || ev.type === 'museact') return;
     if (ev.type === 'sys') return renderSys(ev);
     if (ev.type === 'limits') return renderLimits(ev.limits);
-    if (ev.type === 'delta') { if (ev.sid === cur) { liveText += ev.d; if (!liveRaf) liveRaf = requestAnimationFrame(liveDraw); ttsStreamDelta(ev.sid); } return; }
+    if (ev.type === 'models') return loadModels(); // 最新モデルの版が変わった(例 Fable 5.1→5.2)ので一覧を取り直す
+    if (ev.type === 'delta') { if (ev.sid === cur) { liveText += ev.d; liveSchedule(); ttsStreamDelta(ev.sid); } return; }
+    if (ev.type === 'memory') { if (ev.summary) { const x = sessions.find(y => y.id === ev.sid); if (x) Object.assign(x, ev.summary); } if (ev.sid === cur && ev.from !== memyFrom) memyLoad(cur); else if (ev.sid === cur) showMemy(); return; }
     if (ev.type === 'memo') { if (ev.sid === memoSid && ev.from !== memoFrom && !memoDirty && document.activeElement !== $('memot')) { $('memot').value = ev.memo || ''; paintMemoBtn(); } return; }
     if (ev.type === 'ck') { if (ev.sid === cur) { const r = [...$('msgs').querySelectorAll('.row.me')].find(x => x.dataset.mid === ev.mid), a = r && r.querySelector('.rplb'); if (a && !r.querySelector('.ckb')) a.before(ckBtn(ev.mid)); } return; }
     if (ev.type === 'deleted') {
       sessions = sessions.filter(x => x.id !== ev.sid);
-      if (cur === ev.sid) { cur = null; $('app').classList.remove('chat'); $('head').hidden = true; $('bar').hidden = true; memoSid = null; $('memo').hidden = true; $('msgs').innerHTML = '<div id="empty">会話を選んでください</div>'; }
+      if (cur === ev.sid) { cur = null; museOff(); $('app').classList.remove('chat'); $('head').hidden = true; $('bar').hidden = true; memoSid = null; $('memo').hidden = true; $('msgs').innerHTML = '<div id="empty">会話を選んでください</div>'; }
       return renderList();
     }
     const wasRun = (sessions.find(x => x.id === ev.summary.id) || {}).running;
@@ -2825,7 +2906,7 @@ function connect() {
       } else if (ev.msg.role === 'assistant') unread[ev.sid] = (unread[ev.sid] || 0) + 1;
     }
     if (ev.sid === cur) { const stick = isNear(); head(ev.summary); if (!ev.summary.running) liveClear(); setTyping(ev.summary.running, stick); }
-    renderList();
+    renderListSoon();
   };
   let opened = false;
   es.onopen = () => { if (opened) refresh().catch(() => {}); opened = true; }; // 再起動などで切れて自動再接続したら、一覧を取り直す
@@ -2844,6 +2925,8 @@ bootRefresh().then(connect).then(() => { if (POP) { $('app').classList.add('chat
 <script src="/work/work.js"></script>
 <script src="/term/term.js"></script>
 <script src="/browser/browser.js"></script>
+<script src="/palette.js"></script>
+<script src="/musechat.js"></script>
 <script>
 // yomiyasuの更新
 

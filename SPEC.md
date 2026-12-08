@@ -168,3 +168,53 @@ Claude Code / Codex を LINE風チャットで使うローカルツール。会�
 - ガラス調(iPhone風): 設定タブと左のフィルターは `.glass`+`.gp`(スライドする半透明つまみ、`movePill`)。ダイアログ・ヘッダー・入力欄・右クリックメニュー・グループ見出し・ツール実行の折りたたみに半透明+`backdrop-filter`。
 - 背景の範囲: 「全体」は `#bgg`(画面全体、サイドバーはガラスで透ける)、「この会話だけ」は `#bgm`(チャット部分)。右クリックの「この会話の背景…」から直接開ける。
 - 名称を ChatDango に変更(アイコンは吹き出しの中に三色団子。ファビコン/`icon.ico`。`node make-icon.js` で再生成)
+
+## 2026-11-21 パレット・高速化・CI/E2E
+- `public/palette.js`(index.html の後に読む素のスクリプト。`cur` `sessions` `openChat` `api` を共有)。Ctrl+K で `<dialog id="pal">`。並び順は localStorage `pal.freq`(開いた回数と最終時刻)。本文の一致は `/api/search`(250ms 待ち・2文字以上)。結果が後から届いても選択行は key で保つ。閉じる/開くで `seq` を進めて古い検索結果を捨てる。
+- 送った文の呼び戻し: `histPush(id,text)` が localStorage `hist.<id>` に最新50件(1会話100KBまで)。例外は握りつぶし、送信は止めない。↑ は入力欄が空のときだけ始まる。Alt+↑↓ は `#list .item[data-sid]` の見えている順。
+- 高速化: 保存は `lib/jsonchunk.js` の `stringifyYielding` で細切れに JSON 化(200件以上の会話は200件ごと、他は512KBごとに setImmediate)。25MB の実データで、保存中にサーバーが止まる時間が約80〜110ms→最大9ms。終了時の同期保存は `.tmp-exit`、通常保存は `.tmp` で、一時ファイルを奪い合わない。返答の表示は文字数に応じて最大200msまで間引き(`liveSchedule`)、一覧の再描画は rAF でまとめる(`renderListSoon`)。`openChat` は連番 `openSeq` で、A→B→A でも古い応答を描かない。
+- sysstat: GPU の計測(CIM)が失敗しても、CPU・メモリは出す(GPU だけ NA)。
+- テスト: `npm run check`(test/check-syntax.js。自前の .js と index.html の素の <script> を node --check)、`npm run test:e2e`(test/e2e/。依存なしの CDP。アプリを一時フォルダへコピーし `CHATDANGO_PORT` で起動、ヘッドレス Chrome/Edge。命令ごとに15秒で時間切れ)。`CHATDANGO_E2E_REQUIRE=1` ならブラウザが無いとき失敗させる(CI で使用)。
+- CI/CD: `.github/workflows/ci.yml`(push・PR・手動、windows-latest、Node 22/24)、`release.yml`(タグ v* でテスト→ git archive の ZIP → gh release create)。
+
+## 2026-11-21 内蔵ブラウザに Muse
+- `lib/browser.js` の DEFAULT_SITES に `{ id: "muse", home: "https://muse.ai/", hosts: ["muse.ai", "www.facebook.com", "www.instagram.com", "auth.meta.com"] }`。muse.ai は最初に Meta のアカウント確認(`/aymh/redirect-cycle`)で facebook → instagram → auth.meta.com を順に回るので、その3ホストだけ許可(facebook.com 全体は不可)。初回はこの往復で20秒前後かかる。
+- 既存の `data/browser.json` には、`seeded`(一度でも足した既定サイトの id)を使って新しい既定サイトを一度だけ足す(`mergeDefaults`)。seeded の無い古いファイルは x・dmmfx を既知とみなす。利用者が消したサイトは戻さない。
+- 閉じるとき(×・10分の放置・再起動・Ctrl+C)は CDP の `Browser.close` で普通に終了させ、3秒で終わらなければ強制終了。以前は即 `taskkill /F` で、直前のログインの Cookie がディスクに書かれず消えることがあった。閉じた直後に同じサイトを開くときは、前の Chrome の終了を待つ(同じプロファイルは同時に開けず「起動しませんでした」になっていた)。
+- `window.browserSites` / `window.openBrowserSite(id)` を出し、Ctrl+K パレットに「ブラウザで ○○ を開く」を足した(全サイト共通)。
+- E2E: `test/e2e/browser.e2e.js`(Muse のボタン・パレットから開く・muse.ai の表示・閉じて開き直しても Cookie が残る・X のプロファイルが作られない)。muse.ai につながらないときは、その2件だけ飛ばす。
+- 許可の絞り込み: サイトに `paths: { ホスト: ["/始まりのパス"] }` を書くと、そのホストはそのパスで始まるURLだけ開ける(`cleanPaths` で検査。正しいパスが無いホストは開けない)。Muse では www.facebook.com / www.instagram.com を `/aymh/` だけに絞った。既定のままのサイトに paths が無ければ、`mergeDefaults` が足す(狭めるだけ)。設定の書き戻しは一時ファイル→rename で、壊れた設定ファイルは上書きしない。
+
+## 2026-11-22 プラグインのスキルを「/」候補に
+- 入力欄の「/」候補に、Claude Code のプラグインで入れたスキルも出す(`lib/skills.js` の `pluginSkills`)。`~/.claude/plugins/installed_plugins.json` の user スコープで、`settings.json` の `enabledPlugins` が true のものだけ。呼び名は「プラグイン名:スキル名」、同名なら「スキル名」(例: `/last30days`)
+- MCP をオフにした会話では `data/no-plugins.json` で無効にしているプラグイン(Vercel)のスキルを出さない
+- コピー・更新(スキル管理)の対象には入れない
+- Ctrl+K パレットに「last30days で直近30日の話題を調べる」(Claude の会話で、入力欄の先頭に `/last30days ` を入れるだけ。送るのは人)
+
+## 2026-11-22 Muse を「会話の種類」に(Claude Code・Codex と並ぶ)
+- 新しい会話の「AIとモデル」に「Muse(muse.ai の画面を開く)」を足した。会話は `tool: "muse"`、一覧のアイコンは「MU」。作業フォルダ・分離・MCP・権限の欄は出さない
+- Muse の会話を開くと、チャット欄と入力欄の代わりに muse.ai の画面がメイン画面いっぱいに出る(内蔵ブラウザの muse プロファイルをそのまま使う。`window.museMount` / `museUnmount`)。ほかの会話へ移ると画面は片付き、ブラウザ本体は10分の放置で閉じる
+- 会話ごとに、開いていた muse.ai のページを `museUrl` に覚えて、次に開いたときはそこから。覚えるのは muse.ai の中だけで、ログインの途中(`aymh`)は覚えない。サーバー側でも、許可リストに合う `https://muse.ai` 配下だけ受け付ける。切り替えた直後に流れてくる前の会話のページは、目的のページに着くか4秒たつまで覚えない。画面の切り替えだけで中身を書き換えるサイトのため、`Page.navigatedWithinDocument` でもURLを拾う
+- ログインはすべての Muse の会話で共通(プロファイルは1つ)
+- ~~サーバーは Muse の会話で CLI を起動しない~~ → 2026-11-22 に右側の Opus パネルを追加(下)。引き継ぎ・アーカイブして引き継ぎ・予約実行は引き続き断る
+
+## 2026-11-22 Muse の会話の右側に Opus のパネル(Muse の画面を操作できる)
+
+- 依頼: Muse の画面の右に、Opus と話せる窓(LINE のような吹き出しではない形)。Opus が Muse の画面を操作したり文字を打ち込んだりできること
+- 画面: `#musebox` を左右に分け、左(`#musel`)に Muse の画面、右(`#mchat`、`public/musechat.js`)に作業記録の表示。自分の発言は「›」、Opus の返答は左に線、道具の使用は「👁 画面を見る」「🖱 クリック」などの小さい行。スマホ幅では上下に並ぶ
+- AI: Muse の会話から送ると、Claude Code を `--model opus`(会話の model があればそれ)で起動する。組み込みの道具は `--tools ""` で全部外し、使えるのは自作の MCP サーバー `lib/musemcp.js` の look / click / type / key / scroll / go だけ(`--strict-mcp-config --allowedTools`)。作業フォルダは一時フォルダの `chatdango-muse`(プロジェクトの CLAUDE.md を読ませない)
+- 道具は本体の `POST /api/muse-ai/:op` を呼ぶ。このPCの中から、Origin / Sec-Fetch-Site なし、起動ごとに作り直す合言葉(`x-cd-muse`、会話と1対1)つきのときだけ受け付ける
+- 守り(すべて `lib/museai.js` でコード側に強制。注意書きには頼らない)
+  - 人がその Muse の画面を開いている間だけ動く(画面の購読者がいないと断る)
+  - いまのページが muse.ai でなければ(ログインの Facebook / Instagram / Meta など)、読まない・操作しない
+  - type は、選ばれている欄がパスワード・確認コード・カード番号の欄、枠(iframe)の中、入力欄でないときは打たない。許可を待つ間に欄が変わったら打たない
+  - go は https://muse.ai/ の中だけ(許可リストの paths も守る)。key は決まったキーと Ctrl+A だけ
+  - look 以外の操作は1回ずつ人が「許可 / 断る」(2分で断ったことになる。停止・AIの終了でも取り消し)。操作する場所は画面に橙の印で出す。会話ごとの「任せる」(確認つき)をオンにしたときだけ省略する。オンでも上の守りはそのまま
+  - look が返すページの文章と部品の名前は `<<<PAGE … PAGE>>>` で囲んだ「信用できない文章」。入力欄の中身(値)は読まない
+  - Muse の会話への送信と「任せる」の切り替えは、PC本体の画面からだけ(Tailscale 経由・直接の呼び出しは 403)
+- テスト: `test/museai.test.js`(守り・許可の流れ・MCP の手順)、`test/e2e/browser.e2e.js`(窓口の拒否、パネルが右に出ること)。実際の Opus でも確認済み(look → スクロールの許可カード → 実行 → 報告)
+- 内蔵ブラウザ(🌐)のサイト一覧と `window.browserSites` からは Muse を外した(許可サイトとしては残る)。Ctrl+K パレットに「Muse の新しい会話を作る」
+- `/api/browser/open` は `url` を受け取れる(最初に開くページ。すでに開いていれば、そのページへ移る。許可リストに合わなければ最初のページ)
+- E2E: Muse がボタンに出ないこと、送信を断ること、覚えるURLの検査、パレットから作って muse.ai が出てURLを覚えること、普通の会話へ移ると片付くこと
+- 文字入力の反応: 操作は1件ずつ往復せず、前の送信が終わりしだい貯まった分をまとめて送る(`{ events: [...] }` → `inputMany`。マウスの移動は最後の1つだけ)。画面の配信は間引かない(`everyNthFrame: 1`)。画面なしの Chrome でもカーソルが出るよう `Emulation.setFocusEmulationEnabled`
+- 文字を打てる状態の表示: 画面に緑の枠と「⌨ 文字を入力できます」の札(外れているときは「クリックすると文字を入力できます」)。日本語入力の変換中は、打っている文字を画面の下の欄に見せる(確定したらページへ送る)

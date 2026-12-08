@@ -18,3 +18,68 @@
 #bpane.pop{position:static;width:100vw;height:100vh;max-height:none;border-radius:0;border:0}
 #bpane.pop #bview{aspect-ratio:auto;flex:1}
 @media (max-width:760px){#bpane{width:calc(100vw - 16px);right:8px;bottom:8px}}
+/* Muse の会話: メイン画面いっぱいに出す */
+#musebox{flex:1;min-height:0;display:flex;flex-direction:row}
+#musel{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+#bmark{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:3px solid #f59e0b;border-radius:50%;box-shadow:0 0 0 3px rgba(0,0,0,.45),0 0 14px #f59e0b;pointer-events:none;z-index:3;animation:bmk 1s ease-in-out infinite}
+#bmark[hidden]{display:none}
+@keyframes bmk{50%{transform:scale(1.35)}}
+/* 右側パネル(Opus): 吹き出しではなく作業記録の表示 */
+#mchat{width:min(400px,38vw);flex:none;display:flex;min-height:0;min-width:0;overflow:hidden;border-left:1px solid #1e293b;background:#0b1118;color:#cbd5e1}
+#mchat[hidden]{display:none}
+#mchatin{flex:1;display:flex;flex-direction:column;min-height:0;min-width:0;font-size:13px}
+#mchatin .mc-h{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid #1e293b;font-size:12px}
+#mchatin .mc-h b{color:#f1f5f9;font-size:13px}
+#mchatin .mc-st{color:#38bdf8;flex:1;animation:mcb 1.4s ease-in-out infinite}
+@keyframes mcb{50%{opacity:.45}}
+#mchatin .mc-auto{display:flex;align-items:center;gap:3px;cursor:pointer;color:#94a3b8;margin-left:auto}
+#mchatin.auto .mc-auto{color:#fbbf24}
+#mchatin button{font:inherit;font-size:12px;padding:3px 10px;border-radius:6px;border:1px solid #334155;background:#111827;color:#e2e8f0;cursor:pointer}
+#mchatin button:disabled{opacity:.5}
+#mchatin .mc-stop{border-color:#7f1d1d;color:#fecaca}
+#mchatin .mc-log{flex:1;overflow-y:auto;overflow-x:hidden;padding:8px 10px;font:12.5px/1.6 ui-monospace,"Cascadia Mono",Consolas,"BIZ UDGothic",monospace}
+#mchatin .mc-l{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;margin:0 0 6px;min-width:0;max-width:100%}
+/* 長い文字(URL・コード・表)が右へはみ出してパネルを押し広げないよう、折り返すか、その中だけで横に動かす */
+#mchatin .mc-u .mc-x{flex:1;min-width:0}
+#mchatin .mc-md code{overflow-wrap:anywhere;word-break:break-all}
+#mchatin .mc-md table{display:block;max-width:100%;overflow-x:auto}
+#mchatin .mc-md pre{overflow-wrap:anywhere;max-width:100%}
+#mchatin .mc-md img{max-width:100%;height:auto}
+#mchatin .mc-u{display:flex;gap:6px;color:#7dd3fc;margin-top:12px}
+#mchatin .mc-u .mc-p{color:#38bdf8;font-weight:700}
+#mchatin .mc-a{color:#e2e8f0;padding-left:14px;border-left:2px solid #334155}
+#mchatin .mc-live{border-left-color:#38bdf8}
+#mchatin .mc-md{white-space:normal;font-family:system-ui,sans-serif;font-size:13px}
+#mchatin .mc-md>*{margin:0 0 5px}
+#mchatin .mc-md ul,#mchatin .mc-md ol{padding-left:18px}
+#mchatin .mc-md h1,#mchatin .mc-md h2,#mchatin .mc-md h3{font-size:13.5px;margin:6px 0 4px}
+#mchatin .mc-md pre{white-space:pre-wrap;background:#05080c;padding:6px 8px;border-radius:6px;font-size:12px}
+#mchatin .mc-md table{border-collapse:collapse;font-size:12px}#mchatin .mc-md td,#mchatin .mc-md th{border:1px solid #334155;padding:2px 6px}
+#mchatin .mc-t{color:#64748b;font-size:11.5px;padding-left:14px;display:flex;gap:6px}
+#mchatin .mc-t .mc-k{color:#a78bfa;flex:none}
+#mchatin .mc-t .mc-d{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mchatin .mc-s{color:#a3a3a3;font-size:11.5px}
+#mchatin .mc-asks:empty{display:none}
+#mchatin .mc-asks{padding:6px 10px;border-top:1px solid #1e293b;max-height:40%;overflow:auto}
+#mchatin .mc-ask{border:1px solid #f59e0b;border-radius:8px;padding:8px 10px;margin:4px 0;background:rgba(245,158,11,.08)}
+#mchatin .mc-aq{font-size:11px;color:#fbbf24}
+#mchatin .mc-ad{margin:4px 0 8px;white-space:pre-wrap;word-break:break-word;color:#f8fafc}
+#mchatin .mc-ab{display:flex;gap:8px}
+#mchatin .mc-ok{background:#166534;border-color:#22c55e;color:#fff}
+#mchatin .mc-in{display:flex;gap:6px;padding:8px;border-top:1px solid #1e293b}
+#mchatin .mc-in textarea{flex:1;min-width:0;resize:none;font:13px/1.5 system-ui,sans-serif;border-radius:6px;border:1px solid #334155;background:#05080c;color:#f1f5f9;padding:6px 8px}
+#mchatin .mc-in textarea:focus{outline:1px solid #38bdf8}
+@media (max-width:760px){#musebox{flex-direction:column}#mchat{width:auto;height:45%;border-left:0;border-top:1px solid #1e293b}}
+#musebox[hidden]{display:none}
+#bpane.embed{position:static;width:auto;max-height:none;flex:1;min-height:0;border-radius:0;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;background:#05080c}
+#bpane.embed #bhead,#bpane.embed #bask{display:none}
+#bpane.embed #bview{aspect-ratio:auto;flex:1}
+#musenote{padding:4px 12px 8px;font-size:11px;color:#94a3b8;background:#05080c}
+#musenote b{color:#cbd5e1}
+
+/* 文字を打てる状態の表示: 緑の枠と札。変換中の文字は下に出す */
+#bview{outline:2px solid transparent;outline-offset:-2px;transition:outline-color .15s}
+#bview.typing{outline-color:#22c55e}
+#bfocus{position:absolute;right:8px;bottom:8px;padding:3px 9px;border-radius:999px;font-size:11px;background:rgba(0,0,0,.65);color:#cbd5e1;pointer-events:none}
+#bview.typing #bfocus{background:rgba(22,163,74,.85);color:#fff}
+#bview.comp #bkey{left:12px;right:12px;top:auto;bottom:40px;width:auto;height:34px;opacity:1;padding:6px 10px;font:16px/1.4 system-ui,sans-serif;border-radius:8px;border:2px solid #22c55e;background:#0f172a;color:#f8fafc;z-index:2}

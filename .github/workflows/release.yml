@@ -1,0 +1,32 @@
+# CD: v で始まるタグ(例 v0.2.0)を push すると、テストが通った場合だけ GitHub のリリースに配布用 ZIP を置く
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run check
+      - run: npm test
+      - run: npm run test:e2e
+        env:
+          CHATDANGO_E2E_REQUIRE: "1"
+      - name: 配布用 ZIP を作る(Git の管理下のファイルだけ。data/ は入らない)
+        shell: bash
+        run: git archive --format=zip --prefix=ChatDango/ -o "ChatDango-${GITHUB_REF_NAME}.zip" HEAD
+      - name: リリースを作る
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "ChatDango-${GITHUB_REF_NAME}.zip" --title "ChatDango $GITHUB_REF_NAME" --generate-notes

@@ -30,7 +30,9 @@ test('parseLine: 「全体GPU;アプリGPU;CPU秒;メモリMB;名前=MB,…」�
   assert.strictEqual(S.parseLine('250.0;0.0;1.00;5;').gpu, 100);
   assert.deepStrictEqual(S.parseLine('0;0;0;5;').procs, []);
   assert.deepStrictEqual(S.parseLine('0;0;0;5;a=1,bad,=3,x=y').procs, [{ name: 'a', mb: 1 }]);
-  for (const bad of ['NA', '', '1;2;3', '1;2;3;4', '1;2;x;4;', '-5;0;0;1;', '1e3;0;0;1;']) assert.strictEqual(S.parseLine(bad), null, bad);
+  const na = S.parseLine('NA;NA;45.60;812;node=300');
+  assert.strictEqual(na.gpu, null); assert.strictEqual(na.appGpu, null); assert.strictEqual(na.appMemMB, 812); assert.strictEqual(na.appCpuSec, 45.6);
+  for (const bad of ['NA', 'NA;NA;NA;NA;', '', '1;2;3', '1;2;3;4', '1;2;x;4;', '-5;0;0;1;', '1e3;0;0;1;']) assert.strictEqual(S.parseLine(bad), null, bad);
 });
 
 test('parseDisks: ドライブ一覧のJSONを読む(1台だけのオブジェクト・壊れた入力・不正な文字でも落ちない)', () => {
